@@ -1,0 +1,50 @@
+# configs/model3_layer4_swinir.yaml
+# ---------------------------------
+# Model B: ResNet-18 Layer-4 Base + SwinIR Refiner with FiLM SNR Conditioning
+# (Reference Architecture variant matching teacher's Layer-4 specification)
+
+model:
+  name: "SwinRefineJSCC"
+  channel: "awgn"
+
+  # Base model (ResNet-18 Layer-4)
+  base_config:      "configs/model2.yaml"
+  base_checkpoint:  "checkpoints/model2/best.pt"
+
+  # Refiner type: "swinir" | "swinir_nosnr" | "cnn"
+  refiner:          "swinir"
+
+  # SwinIR hyperparameters
+  swinir_embed_dim:  60
+  swinir_depths:     [4, 4, 4, 4]
+  swinir_num_heads:  [6, 6, 6, 6]
+  swinir_window_size: 8
+  film_at_rstb:      false
+
+training:
+  seed:         42
+  epochs:       10
+  batch_size:   64
+  num_workers:  2
+  amp:          true
+  optimizer:    "adam"
+  lr:           1.0e-4
+  scheduler:    "cosine"
+  lr_min:       1.0e-6
+  loss:         "mse"
+  snr_min:      0.0
+  snr_max:      20.0
+
+data:
+  root:         "./data"
+  download:     true
+
+checkpoints:
+  dir:          "./checkpoints/model3_layer4_swinir"
+  save_every:   5
+
+logging:
+  log_dir:       "./results/model3_layer4_swinir"
+  eval_snrs:     [0, 5, 10, 15, 20]
+  eval_channels: ["awgn", "rayleigh"]
+

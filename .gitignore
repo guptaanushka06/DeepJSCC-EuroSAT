@@ -1,0 +1,100 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# EuroSAT Raw Dataset (downloaded on demand via torchvision / data.py)
+data/eurosat/
+data/*.zip
+
+# Model checkpoints (not distributed in this repository)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Temporary & Scratch Files
+scratch/
+logs/
+.system_generated/
+*.log
+*.tmp
+*.temp
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.7z
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE & Editor settings
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Internal Audit & Personal Presentation Notes (kept locally for viva/defense)
+FINAL_AUDIT.md
+PROVENANCE.md
+CHANGES.md
+TEACHER_PRESENTATION_GUIDE.md
+package_*.py
+
+# Paper Drafts & Submission Manuscripts (kept locally for submission)
+paper/
+*.docx
+*.pdf
+

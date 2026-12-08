@@ -1,0 +1,42 @@
+# configs/model1_80ep.yaml
+# ------------------------
+# Model 1 – 80-epoch historical-recipe replication
+# Replicates historical Colab run: 80 epochs, no augment, weight decay 0, FP32 (no AMP).
+# Preserves canonical Model 1 Fair (30 ep) in checkpoints/model1_fair/
+
+model:
+  name: "PlainDeepJSCC"
+  channel: "awgn"
+
+training:
+  seed:         42
+  epochs:       80
+  batch_size:   64
+  num_workers:  2
+  snr_min:      0.0
+  snr_max:      20.0
+
+  optimizer:    "adam"
+  lr:           1.0e-3
+  weight_decay: 0.0
+  augment:      false
+  amp:          false
+
+  scheduler:    "cosine"
+  lr_min:       1.0e-5
+  loss:         "mse"
+  early_stop_metric: "psnr"
+
+data:
+  root:         "./data"
+  download:     true
+
+checkpoints:
+  dir:          "./checkpoints/model1_80ep"
+  save_every:   10
+
+logging:
+  log_dir:      "./results/model1_80ep"
+  eval_snrs:    [0, 5, 10, 15, 20]
+  eval_channels: ["awgn", "rayleigh"]
+

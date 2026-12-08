@@ -1,0 +1,26 @@
+config_file,model_name,epochs,batch_size,augment,weight_decay,lr,lr_backbone,patience,crop_size,amp,loss,semantic_lambda,base_checkpoint,status
+model1.yaml,PlainDeepJSCC,80,64,False,0.0,0.001,N/A,N/A,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model1_fair.yaml,PlainDeepJSCC,30,64,True,0.0001,0.001,N/A,8,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
+model1b.yaml,PlainDeepJSCC,80,64,True,0.0,0.001,N/A,N/A,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model2.yaml,ResNetJSCC,80,64,False,0.0,0.001,N/A,N/A,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model2b.yaml,ResNetJSCC_2b,30,64,True,0.0001,0.001,N/A,8,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model2c.yaml,ResNetJSCC_2c,30,64,True,0.0001,0.001,N/A,8,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model2d.yaml,ResNetJSCC_2d,30,64,True,0.0001,0.001,0.0001,8,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
+model2d_long.yaml,ResNetJSCC_2d,60,64,True,0.0001,0.001,0.0001,15,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
+model2e.yaml,ResNetJSCC_2e,30,64,True,0.0001,0.001,N/A,8,N/A,False,mse,0.0,N/A,Trained earlier, not in final benchmark
+model3_cnn.yaml,SwinRefineJSCC,15,64,True,0.0001,0.0001,N/A,5,32,True,mse,0.0,checkpoints/model2d/best.pt,Config only (no checkpoint)
+model3_nosnr.yaml,SwinRefineJSCC,15,64,True,0.0001,0.0001,N/A,5,32,True,mse,0.0,checkpoints/model2d/best.pt,Trained earlier, not in final benchmark
+model3_swinir.yaml,SwinRefineJSCC,15,64,True,0.0001,0.0001,N/A,5,32,True,mse,0.0,checkpoints/model2d/best.pt,Trained (early-stopped at epoch 6 of 15)
+model3_swinir_rstb.yaml,SwinRefineJSCC,15,64,True,0.0001,0.0001,N/A,5,32,True,mse,0.0,checkpoints/model2d/best.pt,Trained earlier, not in final benchmark
+model3b_lam0.0003.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,64,True,mse+ce,0.0003,checkpoints/model2d/best.pt,Trained (Seed 42 default)
+model3b_lam0.0003_s43.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,64,True,mse+ce,0.0003,checkpoints/model2d/best.pt,Trained (Seed 43 replication)
+model3b_lam0.0003_s44.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,64,True,mse+ce,0.0003,checkpoints/model2d/best.pt,Trained (Seed 44 replication)
+model3b_lam0.001.yaml,SwinRefineJSCC,6,64,True,0.0001,0.0001,N/A,4,64,True,mse+ce,0.001,checkpoints/model2d/best.pt,Trained (6 epochs)
+model3b_lam0.001_10ep.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,64,True,mse+ce,0.001,checkpoints/model2d/best.pt,Trained (10 epochs)
+model3b_lam0.003.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,64,True,mse+ce,0.003,checkpoints/model2d/best.pt,Trained (10 epochs)
+model3b_lam0.01.yaml,SwinRefineJSCC,10,64,True,0.0001,0.0001,N/A,5,,True,mse+ce,0.01,checkpoints/model2d/best.pt,Unrun exploration (no checkpoint)
+model1_80ep.yaml,PlainDeepJSCC,80,64,False,0.0,0.001,N/A,N/A,N/A,False,mse,0.0,N/A,Trained (historical replication)
+model3_layer4_swinir.yaml,SwinRefineJSCC,15,64,True,0.0001,0.0001,N/A,5,32,True,mse,0.0,checkpoints/model2d/best.pt,Config only (Layer-4 variant; not benchmarked)
+model4.yaml,SwinJSCC,30,64,True,0.0001,0.001,N/A,8,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
+model4_noshift.yaml,SwinJSCC,30,64,True,0.0001,0.001,N/A,8,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
+model4_conv.yaml,ConvJSCC,30,64,True,0.0001,0.001,N/A,8,N/A,True,mse,0.0,N/A,Trained (checkpoint verified)
