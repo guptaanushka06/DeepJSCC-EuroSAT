@@ -9,7 +9,7 @@ All numbers in this file are copied from `results/final/master_summary_v2.csv`, 
 ## 0. Protocol notes (read before the tables)
 
 - **Channels.** The AWGN channel adds noise of variance 1/(2·SNR) per real component. The Rayleigh channel is *block fading*: one complex gain h ~ CN(0,1) per image, perfect CSI, MMSE equalisation (`channels.py`). All models are trained on AWGN only; Rayleigh results are zero-shot.
-- **PSNR** is computed from the pooled MSE over the test set. The mean of per-image PSNR is lower (for example Model 4: 16.13 dB pooled vs 18.08 dB per-image mean at AWGN 10 dB).
+- **PSNR** is computed from the pooled MSE over the test set. The mean of per-image PSNR is higher than the pooled value, by Jensen's inequality (for example Model 4: 16.13 dB pooled vs 18.08 dB per-image mean at AWGN 10 dB), so values from papers that average per-image PSNR are not directly comparable.
 - **Evaluators.** ResNet-18 (clean test accuracy 95.85%, seed 42) supplies the semantic-loss gradient for Model 3b, so its accuracy is a *seen-classifier* number. MobileNet-V2 (clean test accuracy 96.93%, seed 1337) is never used in training or checkpoint selection and is the fairer transfer measure. `train.py` logs its validation accuracy (`val_acc_clf2`) for monitoring only.
 - **Checkpoint selection.** Model 3b selects on ResNet-18 validation accuracy with a validation-PSNR floor of 25 dB. All other models select on validation PSNR.
 - **Hyper-parameter choice.** The three λ values were compared using test-set results, so naming λ = 0.0003 the operating point is a post-hoc choice. The test set is therefore not fully held out for that decision.
@@ -96,10 +96,10 @@ Measured on one image (`AnnualCrop_1.jpg`), 5-run average. PSNR in this table is
 
 | Model | CPU latency (bs=1) | Single-image PSNR | Peak traced RAM |
 | :-- | :--: | :--: | :--: |
-| Model 4-Conv baseline | 42.91 ms | 35.29 dB | 99.95 MB |
+| Ablation A (ConvJSCC) | 42.91 ms | 35.29 dB | 99.95 MB |
 | Model 2d | 45.51 ms | 33.12 dB | 96.84 MB |
 | Model 1 Fair | 49.00 ms | 37.55 dB | 96.56 MB |
-| Model 4-NoShift | 54.28 ms | 32.92 dB | 99.67 MB |
+| Ablation C (SwinJSCC, no shift) | 54.28 ms | 32.92 dB | 99.67 MB |
 | Model 2d Long | 55.51 ms | 33.34 dB | 97.03 MB |
 | Model 4 Full SwinJSCC | 61.21 ms | 23.77 dB | 99.20 MB |
 | Model 3b (λ = 0.001) | 66.04 ms | 32.32 dB | 98.73 MB |
